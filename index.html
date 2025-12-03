@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    :root{--bg:#1a1a2e;--card:#16213e;--accent:#e94560;--text:#ffffff;--glass: rgba(255,255,255,0.04);}
+    .light{--bg:#f6f7fb;--card:#ffffff;--accent:#0066ff;--text:#0b1220;--glass: rgba(0,0,0,0.04);}
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto;}
+    body{background:var(--bg);color:var(--text);overflow-x:hidden;transition:background .35s,color .35s;}
+    header{width:100%;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;position:fixed;top:0;left:0;z-index:1000;background:transparent;}
+    header h1{color:var(--accent);font-size:26px;font-weight:700;}
+    nav{display:flex;gap:18px;align-items:center;}
+    nav a{color:var(--text);text-decoration:none;font-size:16px;transition:color .2s;}
+    nav a:hover{color:var(--accent);}
+    .menu-btn{display:none;font-size:26px;cursor:pointer;}
+    @media(max-width:900px){nav{display:none;position:absolute;right:6%;top:64px;flex-direction:column;background:var(--card);padding:16px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.3);}nav.active{display:flex}.menu-btn{display:block}}
+    .theme-toggle{margin-left:12px;padding:8px;border-radius:8px;border:1px solid var(--glass);cursor:pointer;}
+    .home{height:100vh;display:flex;align-items:center;justify-content:space-between;padding:0 6%;margin-top:70px;}
+    .text-box{max-width:640px;}
+    .text-box h2{font-size:48px;color:var(--accent);line-height:1.02;margin-bottom:12px;}
+    .text-box p{opacity:.85;font-size:18px;margin-bottom:16px;}
+    .btn{padding:12px 22px;border-radius:10px;border:none;background:var(--accent);color:var(--card);font-weight:700;cursor:pointer;}
+    .social-icons{display:flex;gap:14px;margin-top:18px;}
+    .social-icons i{font-size:22px;padding:10px;border-radius:10px;background:var(--card);cursor:pointer;transition:transform .25s,background .25s;}
+    .social-icons i:hover{transform:scale(1.12);background:var(--accent);color:var(--card);}
+    section{padding:88px 6%;}
+    h2.section-title{font-size:36px;color:var(--accent);margin-bottom:18px;}
+    .skills-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;}
+    .skill-card{background:var(--card);padding:20px;border-radius:12px;text-align:center;position:relative;overflow:hidden;border:1px solid var(--glass);transition:transform .35s,box-shadow .35s;}
+    .skill-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.25);}
+    .skill-card i{font-size:44px;margin-bottom:10px;display:block;transition:transform .35s,color .35s;}
+    .skill-card h3{margin-bottom:12px;}
+    .progress-wrap{background:rgba(255,255,255,0.03);height:12px;border-radius:30px;margin-top:12px;overflow:hidden;position:relative;}
+    .progress{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),#ff7b7b);border-radius:30px;transition:width 1.5s ease-in-out;}
+    .percent{position:absolute;right:14px;top:-2px;font-weight:700;}
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;}
+    .project-card{background:var(--card);padding:18px;border-radius:12px;border:1px solid var(--glass);text-align:center;transition:transform .35s,box-shadow .35s;}
+    .project-card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(233,69,96,.5);}
+    .project-card img{width:100%;border-radius:12px;margin-bottom:10px;transition:transform .4s ease,box-shadow .4s ease;}
+    .project-card:hover img{transform:scale(1.08);box-shadow:0 12px 20px rgba(233,69,96,0.5);}
+    .about p{max-width:820px;line-height:1.7;opacity:.9;}
+    .contact form{width:480px;max-width:100%;display:flex;flex-direction:column;gap:12px;}
+    .contact input,.contact textarea{padding:12px;border-radius:8px;border:1px solid var(--glass);background:transparent;color:var(--text);}
+    footer{text-align:center;padding:24px 6%;opacity:.7;}
+    @media (max-width:600px){.skill-card i{font-size:36px;}.progress-wrap{height:10px;}.percent{top:-3px;font-size:0.85rem;}}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>MyPortfolio</h1>
+  <div style="display:flex;align-items:center">
+    <div class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    <nav id="nav-menu">
+      <a href="#home">Home</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About Me</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+  </div>
+</header>
+
+<section class="home" id="home">
+  <div class="text-box">
+    <h2 id="homeTitle">Hello, I'm a Web Developer</h2>
+    <p id="homeIntro">I build modern websites with advanced animations, smooth interactions and responsive UI design.</p>
+    <button class="btn" id="contactBtn">Contact Me</button>
+    <div class="social-icons">
+      <i class="fab fa-whatsapp"></i>
+      <i class="fab fa-instagram"></i>
+      <i class="fab fa-facebook"></i>
+      <i class="fab fa-telegram"></i>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2 class="section-title">My Skills</h2>
+  <div class="skills-box">
+    <div class="skill-card" data-percent="100">
+      <i class="fab fa-html5"></i>
+      <h3>HTML</h3>
+      <div class="progress-wrap"><div class="progress"></div></div>
+      <div class="percent">0%</div>
+    </div>
+    <div class="skill-card" data-percent="100">
+      <i class="fab fa-css3-alt"></i>
+      <h3>CSS</h3>
+      <div class="progress-wrap"><div class="progress"></div></div>
+      <div class="percent">0%</div>
+    </div>
+    <div class="skill-card" data-percent="100">
+      <i class="fab fa-js"></i>
+      <h3>JavaScript</h3>
+      <div class="progress-wrap"><div class="progress"></div></div>
+      <div class="percent">0%</div>
+    </div>
+    <div class="skill-card" data-percent="95">
+      <i class="fas fa-mobile-alt"></i>
+      <h3>Responsive Design</h3>
+      <div class="progress-wrap"><div class="progress"></div></div>
+      <div class="percent">0%</div>
+    </div>
+    <div class="skill-card" data-percent="90">
+      <i class="fas fa-pencil-ruler"></i>
+      <h3>UI/UX</h3>
+      <div class="progress-wrap"><div class="progress"></div></div>
+      <div class="percent">0%</div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="section-title">My Projects</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <img src="calculator-6838248_1280.webp" alt="simple culcolator">
+      <h3>Modern Portfolio Website</h3>
+      <p>A fully responsive portfolio with animations and dark/light mode.</p>
+      <a href="https://saacid12345.github.io/my-frontend-wepsite-/" target="_blank">View Project</a>
+    </div>
+    <div class="project-card">
+      <img src="laptop-5673901_1280.jpg" alt="App UI">
+      <h3>Mobile App UI</h3>
+      <p>Elegant UI/UX design for a mobile application.</p>
+      <a href="https://saacid12345.github.io/myportfolio-wepsite/"target="_blank">Open App UI</a>
+    </div>
+    <div class="project-card">
+      <img src="istockphoto-1633896180-612x612(1).jpg" alt="Dashboard">
+      <h3>Admin Dashboard</h3>
+      <p>Interactive dashboard with charts, stats and modern layout.</p>
+      <a href="https://saacid12345.github.io/my-frontend-wepsite/" target="_blank">View Dashboard</a>
+    </div>
+    <div class="project-card">
+      <img src="store-4156934_1280.webp" alt="Store">
+      <h3>E-commerce Store</h3>
+      <p>Online store with cart system and product filtering.</p>
+      <a href="https://saacid12345.github.io/simple-weps/" target="_blank">Visit Store</a>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <h2 class="section-title">About Me</h2>
+  <p>I am a modern web developer who creates animated, responsive and user-friendly websites. I love building UI/UX rich interfaces and clean structured designs that look great on all devices. My experience includes HTML, CSS, JavaScript, and frontend frameworks. I focus on writing clean code, building high-quality projects and improving my skills every day. I am passionate, fast, creative and always ready for new challenges.</p>
+</section>
+
+<section id="contact" class="contact">
+  <h2 class="section-title">Contact Me</h2>
+  <form id="contactForm" action="https://getform.io/f/bdrkykvb" method="POST">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit" class="btn">Send Message</button>
+    <p id="successMsg" style="display:none;color:green;margin-top:10px;">Message sent successfully!</p>
+  </form>
+</section>
+
+
+<footer>© 2025 My Portfolio Website</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/scrollreveal"></script>
+<script>
+  // Menu toggle
+  function toggleMenu(){document.getElementById('nav-menu').classList.toggle('active');}
+
+  // Theme toggle
+  const themeToggle=document.getElementById('themeToggle');const body=document.body;
+  function applyTheme(theme){if(theme==='light')body.classList.add('light');else body.classList.remove('light');themeToggle.textContent=theme==='light'?'☀️':'🌙';}
+  const saved=localStorage.getItem('site-theme')||'dark';applyTheme(saved);
+  themeToggle.addEventListener('click',()=>{const next=body.classList.contains('light')?'dark':'light';applyTheme(next);localStorage.setItem('site-theme',next);});
+
+  // GSAP Home animations
+  gsap.from('#homeTitle',{y:-30,opacity:0,duration:0.9,stagger:0.1,ease:'power3.out'});
+  gsap.from('#homeIntro',{y:10,opacity:0,duration:0.9,delay:0.2,ease:'power3.out'});
+  gsap.from('.social-icons i',{y:10,opacity:0,duration:0.7,delay:0.4,stagger:0.12});
+
+  // ScrollReveal
+  ScrollReveal().reveal('.section-title',{distance:'30px',origin:'bottom',duration:700,delay:120});
+  ScrollReveal().reveal('.project-card',{interval:80,scale:0.98});
+
+  // Skills Intersection Observer for percentage bars
+  const skillCards=document.querySelectorAll('.skill-card');
+  const skillObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const card=entry.target;
+        const bar=card.querySelector('.progress');
+        const pct=card.querySelector('.percent');
+        const target=parseInt(card.dataset.percent);
+        bar.style.width=target+'%';
+        let count=0;
+        const interval=setInterval(()=>{
+          if(count>=target){clearInterval(interval);pct.textContent=target+'%';} 
+          else {count++;pct.textContent=count+'%';}
+        },15);
+        skillObserver.unobserve(card);
+      }
+    });
+  },{threshold:0.5});
+  skillCards.forEach(card=>skillObserver.observe(card));
+
+  // Contact scroll button
+  document.getElementById('contactBtn').addEventListener('click',()=>{document.getElementById('contact').scrollIntoView({behavior:'smooth'});});
+  document.querySelectorAll('#nav-menu a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('nav-menu').classList.remove('active');}));
+
+  const form = document.getElementById('contactForm');
+const successMsg = document.getElementById('successMsg');
+
+form.addEventListener('submit', function(e){
+  e.preventDefault(); // Prevent default submission temporarily
+  const formData = new FormData(form);
+
+  fetch(form.action, {
+    method: form.method,
+    body: formData,
+    headers: { 'Accept': 'application/json' }
+  })
+  .then(response => {
+    if (response.ok) {
+      successMsg.style.display = 'block'; // Show success message
+      form.reset(); // Clear form fields
+    } else {
+      alert("Oops! Something went wrong.");
+    }
+  })
+  .catch(error => {
+    alert("Oops! Something went wrong.");
+  });
+});
+
+
+
+
+
+</script>
+
+</body>
+</html>
